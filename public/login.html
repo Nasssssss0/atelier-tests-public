@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Connexion</title></head>
+<body>
+  <form id="f">
+    <label for="email">Email</label>
+    <input id="email" type="email" required>
+    <label for="password">Mot de passe</label>
+    <input id="password" type="password" required>
+    <button type="submit">Se connecter</button>
+    <p id="erreur" role="alert"></p>
+  </form>
+  <script>
+    document.getElementById('f').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const r = await fetch('/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: document.getElementById('email').value,
+          password: document.getElementById('password').value
+        })
+      });
+      if (r.ok) location.href = '/dashboard.html';
+      else document.getElementById('erreur').textContent = 'Identifiants invalides';
+    });
+  </script>
+</body>
+</html>
